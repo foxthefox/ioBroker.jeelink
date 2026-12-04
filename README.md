@@ -57,6 +57,7 @@ to be done in admin
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
 
 ### 1.2.9 (npm)
 

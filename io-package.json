@@ -97,6 +97,7 @@
         },
         "platform": "Javascript/Node.js",
         "mode": "daemon",
+        "declareUsedResources": true,
         "keywords": [
             "jeelink",
             "openenergy",
