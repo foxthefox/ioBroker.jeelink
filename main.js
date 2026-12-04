@@ -13,6 +13,7 @@ const utils = require('@iobroker/adapter-core');
 
 const { SerialPort } = require('serialport');
 const { ReadlineParser } = require('@serialport/parser-readline');
+const { registerUsedResource } = require('./lib/usedResources');
 
 let timeout;
 class Jeelink extends utils.Adapter {
@@ -80,6 +81,7 @@ class Jeelink extends utils.Adapter {
                 //console.log('usb open error' + error);
             } else {
                 this.log.info('adapter opened the SerialPort');
+                registerUsedResource(this, 'serialPort', { port: path, baudRate: baudrate }).catch(() => {});
                 const parser = sp.pipe(new ReadlineParser({ delimiter: '\r\n' }));
                 //const parser = new Readline({ delimiter: '\r\n' });
                 //sp.pipe(parser);
